@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+
+{% block title %}View Note{% endblock %}
+
+{% block content %}
+<div class="card content-container" style="text-align: left;">
+    <h2 style="text-align: left; margin-bottom: 1rem;">{{ note.Title }}</h2>
+    <p style="white-space: pre-wrap; font-size: 1.05rem;">{{ note.Content }}</p>
+    <hr style="margin: 2rem 0; border: 0; border-top: 1px solid var(--border-color);">
+    <a href="{{ url_for('view_notes') }}" class="btn btn-primary" style="background-color: var(--secondary-color);"><i class="fas fa-arrow-left"></i> Back to Notes</a>
+</div>
+{% endblock %}

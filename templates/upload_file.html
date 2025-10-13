@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+
+{% block title %}Upload File{% endblock %}
+
+{% block content %}
+<div class="card form-container">
+    <h2>Upload a New File</h2>
+    {% if message %}
+        <div class="message {{ message_type }}"><i class="fas fa-info-circle"></i> {{ message }}</div>
+    {% endif %}
+    <form method="POST" action="{{ url_for('upload_file') }}" enctype="multipart/form-data">
+        <div class="form-group">
+            <label for="file">Choose File</label>
+            <input type="file" id="file" name="file" class="form-control" required>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Upload</button>
+    </form>
+</div>
+{% endblock %}

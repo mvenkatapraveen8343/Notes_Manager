@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block title %}View Files{% endblock %}
+
+{% block content %}
+<div class="card list-container">
+    <h2>Your Files</h2>
+    {% if files %}
+        <ul class="item-list">
+            {% for file in files %}
+            <li>
+                <div class="item-info">
+                    <h3><i class="fas fa-file-alt" style="margin-right: 10px; color: var(--primary-accent);"></i>{{ file.Filename }}</h3>
+                </div>
+                <div class="item-actions">
+                    <a href="{{ url_for('view_file', file_id=file.File_ID) }}" class="btn-sm btn-view"><i class="fas fa-eye"></i> View</a>
+                    <a href="{{ url_for('download_file', file_id=file.File_ID) }}" class="btn-sm btn-download"><i class="fas fa-download"></i> Download</a>
+                    <a href="{{ url_for('delete_file', file_id=file.File_ID) }}" class="btn-sm btn-delete"><i class="fas fa-trash"></i> Delete</a>
+                </div>
+            </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+         <div class="message" style="background-color: #f0f4f8;"><i class="fas fa-folder-open"></i> You haven't uploaded any files yet. <a href="{{ url_for('upload_file') }}" style="margin-left: 5px; color: var(--primary-accent);">Upload one now!</a></div>
+    {% endif %}
+</div>
+{% endblock %}

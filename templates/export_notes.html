@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block title %}Export Notes{% endblock %}
+
+{% block content %}
+<div class="card list-container">
+    <h2>Select Notes to Export</h2>
+    {% if notes %}
+    <form method="POST" action="{{ url_for('do_export_notes') }}">
+        <ul class="item-list">
+            {% for note in notes %}
+            <li>
+                <div class="item-info">
+                    <input type="checkbox" name="note_ids" value="{{ note['Notes_ID'] }}" id="note-{{ note['Notes_ID'] }}" style="margin-right: 15px; transform: scale(1.4);">
+                    <label for="note-{{ note['Notes_ID'] }}" style="flex-grow: 1; cursor: pointer;">
+                        <strong>{{ note['Title'] }}</strong>
+                        <p style="font-size: 0.9rem;">{{ note['Content'][:100] }}{% if note['Content']|length > 100 %}...{% endif %}</p>
+                    </label>
+                </div>
+            </li>
+            {% endfor %}
+        </ul>
+        <div class="form-group" style="margin-top: 2rem;">
+            <label for="format">Choose Export Format:</label>
+            <select name="format" id="format" class="form-control">
+                <option value="pdf">PDF (.pdf)</option>
+                <option value="txt">Text File (.txt)</option>
+                <option value="excel">Excel (.xlsx)</option>
+                <option value="csv">CSV (.csv)</option>
+            </select>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Export Selected Notes</button>
+    </form>
+    {% else %}
+        <div class="message error"><i class="fas fa-exclamation-circle"></i> No notes available to export.</div>
+    {% endif %}
+</div>
+{% endblock %}
