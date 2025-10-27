@@ -6,16 +6,22 @@
 <div class="card" style="max-width: 700px;">
     <h2>Update Note</h2>
     {% if message %}
-        <div class="message {{ message_type }}"><i class="fas fa-info-circle"></i> {{ message }}</div>
+    <div class="message {{ message_type }}"><i class="fas fa-info-circle"></i> {{ message }}</div>
     {% endif %}
     <form method="POST" action="{{ url_for('update_note', notes_id = note.Notes_ID) }}">
         <div class="form-group">
             <label for="title">Title</label>
-            <input type="text" id="title" name="title" value="{{ note.Title }}" required>
+            <div class="input-wrapper">
+                <i class="fas fa-heading"></i>
+                <input type="text" id="title" name="title" value="{{ note.Title }}" required>
+            </div>
         </div>
         <div class="form-group">
             <label for="content">Content</label>
-            <textarea id="content" name="content" required>{{ note.Content }}</textarea>
+            <div class="input-wrapper">
+                <i class="fas fa-pen" style="top: 23px;"></i>
+                <textarea id="content" name="content" required>{{ note.Content }}</textarea>
+            </div>
         </div>
         <button type="submit" class="btn btn-primary btn-block">Save Changes</button>
     </form>

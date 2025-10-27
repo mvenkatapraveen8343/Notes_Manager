@@ -3,7 +3,7 @@
 {% block title %}Add Note{% endblock %}
 
 {% block content %}
-<div class="card" style="max-width: 700px;">
+<div class="card">
     <h2>Add a New Note</h2>
     {% if message %}
         <div class="message {{ message_type }}"><i class="fas fa-info-circle"></i> {{ message }}</div>
@@ -11,11 +11,17 @@
     <form method="POST" action="{{ url_for('add_note') }}">
         <div class="form-group">
             <label for="title">Title</label>
-            <input type="text" id="title" name="title" placeholder="Enter a title for your note" required>
+            <div class="input-wrapper">
+                <i class="fas fa-heading"></i>
+                <input type="text" id="title" name="title" placeholder="Enter a title for your note" required>
+            </div>
         </div>
         <div class="form-group">
             <label for="content">Content</label>
-            <textarea id="content" name="content" placeholder="Write your note here..." required></textarea>
+            <div class="input-wrapper">
+                <i class="fas fa-pen" style="top: 23px;"></i>
+                <textarea id="content" name="content" placeholder="Write your note here..." required></textarea>
+            </div>
         </div>
         <button type="submit" class="btn btn-primary btn-block">Add Note</button>
     </form>

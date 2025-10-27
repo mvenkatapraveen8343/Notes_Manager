@@ -14,9 +14,9 @@
                     <p>{{ note.Content[:150] }}{% if note.Content|length > 150 %}...{% endif %}</p>
                 </div>
                 <div class="item-actions">
-                    <a href="{{ url_for('view_note', notes_id=note.Notes_ID) }}" class="btn-sm btn-view"><i class="fas fa-eye"></i> View</a>
+                    <a href="{{ url_for('view_note', notes_id=note.Notes_ID) }}" class="btn-sm btn-view"><i class="fa-regular fa-eye"></i> View</a>
                     <a href="{{ url_for('update_note', notes_id=note.Notes_ID) }}" class="btn-sm btn-edit"><i class="fas fa-pencil-alt"></i> Edit</a>
-                    <a href="{{ url_for('delete_note', notes_id=note.Notes_ID) }}" class="btn-sm btn-delete"><i class="fas fa-trash"></i> Delete</a>
+                    <a href="{{ url_for('delete_note', notes_id=note.Notes_ID) }}" class="btn-sm btn-delete"><i class="fa-solid fa-trash-can"></i> Delete</a>
                 </div>
             </li>
             {% endfor %}

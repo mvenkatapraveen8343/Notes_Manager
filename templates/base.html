@@ -8,15 +8,18 @@
     <link rel="stylesheet" href="{{ url_for('static', filename='base.css') }}">
 </head>
 <body>
-    <nav class="navbar">
-        <div class="nav-brand">Notes Manager</div>
+    <header class="navbar">
+        <a href="/" class="nav-brand">Notes Manager</a>
+        <div class="nav-toggle" onclick="toggleSidebar()">
+            <i class="fas fa-bars"></i>
+        </div>
         <ul class="nav-links">
             {% if session.user_id %}
                 <li><a href="{{ url_for('dashboard') }}">Dashboard</a></li>
                 <li><a href="{{ url_for('add_note') }}">Add Note</a></li>
-                <li><a href="{{ url_for('view_notes') }}">Notes</a></li>
-                <li><a href="{{ url_for('upload_file') }}">Upload</a></li>
-                <li><a href="{{ url_for('view_files') }}">Files</a></li>
+                <li><a href="{{ url_for('view_notes') }}">View Notes</a></li>
+                <li><a href="{{ url_for('upload_file') }}">Upload File</a></li>
+                <li><a href="{{ url_for('view_files') }}">View Files</a></li>
                 <li><a href="{{ url_for('search') }}">Search</a></li>
                 <li><a href="{{ url_for('export_notes') }}">Export</a></li>
                 <li><a href="{{ url_for('logout') }}">Logout</a></li>
@@ -25,12 +28,46 @@
                 <li><a href="{{ url_for('login') }}">Login</a></li>
             {% endif %}
         </ul>
-    </nav>
+    </header>
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <h3>Menu</h3>
+            <button class="close-btn" onclick="toggleSidebar()"><i class="fas fa-times"></i></button>
+        </div>
+        <ul>
+            {% if session.user_id %}
+                <li><a href="{{ url_for('dashboard') }}"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+                <li><a href="{{ url_for('add_note') }}"><i class="fas fa-plus"></i> Add Note</a></li>
+                <li><a href="{{ url_for('view_notes') }}"><i class="fas fa-sticky-note"></i> View Notes</a></li>
+                <li><a href="{{ url_for('upload_file') }}"><i class="fas fa-upload"></i> Upload File</a></li>
+                <li><a href="{{ url_for('view_files') }}"><i class="fas fa-folder-open"></i> View Files</a></li>
+                <li><a href="{{ url_for('search') }}"><i class="fas fa-search"></i> Search</a></li>
+                <li><a href="{{ url_for('export_notes') }}"><i class="fas fa-file-export"></i> Export</a></li>
+                <li><a href="{{ url_for('logout') }}"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+            {% else %}
+                <li><a href="{{ url_for('register') }}"><i class="fas fa-user-plus"></i> Register</a></li>
+                <li><a href="{{ url_for('login') }}"><i class="fas fa-sign-in-alt"></i> Login</a></li>
+            {% endif %}
+        </ul>
+    </aside>
+
+    <div class="overlay" id="overlay" onclick="toggleSidebar()"></div>
+
     <main class="main-content">
         {% block content %}{% endblock %}
     </main>
+
     <footer class="footer">
         <p>&copy; 2025 Notes Manager. All Rights Reserved.</p>
     </footer>
+
+    <script>
+        function toggleSidebar() {
+            document.getElementById('sidebar').classList.toggle('active');
+            document.getElementById('overlay').classList.toggle('active');
+        }
+    </script>
 </body>
 </html>
